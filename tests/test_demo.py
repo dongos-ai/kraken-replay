@@ -36,7 +36,7 @@ class ViewerTests(unittest.TestCase):
             target = root / "demo.html"
             target.write_text("working demo", encoding="utf-8")
             files_before = set(root.iterdir())
-            with patch("os.replace", side_effect=OSError("simulated replace failure")):
+            with patch.object(Path, "replace", side_effect=OSError("simulated replace failure")):
                 with self.assertRaisesRegex(OSError, "simulated replace"):
                     export(source, target)
             self.assertEqual(target.read_text(encoding="utf-8"), "working demo")
