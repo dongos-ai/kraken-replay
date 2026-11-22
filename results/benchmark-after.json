@@ -1,0 +1,46 @@
+{
+  "recording": "market.ndjson.gz",
+  "recording_sha256": "6b5859629a3e43df2ff60bd4a566654dae77b3789f943c5299a9ec9eca00a08f",
+  "recording_bytes": 108701,
+  "environment": {
+    "python": "CPython 3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "timer_resolution_ns": 100
+  },
+  "warmup_passes": 1,
+  "measured_passes_per_metric": 5,
+  "record_counts_per_pass": {
+    "ignored": 144,
+    "snapshot": 1,
+    "update": 4852
+  },
+  "throughput_scope": "Verified update messages per wall second for whole-file replay. Includes file reads, decompression, envelope and raw decoding, book updates, CRC, diffs, ignored records, snapshots and gaps.",
+  "throughput_runs": [
+    {
+      "elapsed_s": 0.126875,
+      "verified_updates_per_s": 38242.3645320197
+    },
+    {
+      "elapsed_s": 0.1317618,
+      "verified_updates_per_s": 36824.0263870105
+    },
+    {
+      "elapsed_s": 0.1287533,
+      "verified_updates_per_s": 37684.4709999666
+    },
+    {
+      "elapsed_s": 0.1362338,
+      "verified_updates_per_s": 35615.243794124515
+    },
+    {
+      "elapsed_s": 0.1329858,
+      "verified_updates_per_s": 36485.09840900307
+    }
+  ],
+  "median_verified_updates_per_s": 36824.0263870105,
+  "latency_scope": "Separate passes measuring Engine.feed wall time for verified updates only. Includes raw parsing, mutation, CRC and frame creation. Excludes envelope parsing, disk, network, ML and UI.",
+  "update_latency_samples": 24260,
+  "p99_update_latency_us_nearest_rank": 62.9
+}

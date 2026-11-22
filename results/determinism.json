@@ -1,0 +1,38 @@
+{
+  "recording": "market.ndjson.gz",
+  "clock": "receipt",
+  "ok": true,
+  "identical": true,
+  "coverage": "continuous",
+  "verified_segments": 1,
+  "interruptions": 0,
+  "integrity_failures": 0,
+  "verified_book_frames": 4853,
+  "mismatches": 0,
+  "passes": [
+    {
+      "frames": {
+        "snapshot": 1,
+        "update": 4852
+      },
+      "first_book_ns": 1788056663183654000,
+      "last_book_ns": 1788056805612830000,
+      "state_trace_sha256": "672ff42cc2f2518c8d0abc141b7637b579d6e7d07b02a124722de223dd3a1a81",
+      "interruptions": 0,
+      "integrity_failures": 0,
+      "ends_synchronized": true
+    },
+    {
+      "frames": {
+        "snapshot": 1,
+        "update": 4852
+      },
+      "first_book_ns": 1788056663183654000,
+      "last_book_ns": 1788056805612830000,
+      "state_trace_sha256": "672ff42cc2f2518c8d0abc141b7637b579d6e7d07b02a124722de223dd3a1a81",
+      "interruptions": 0,
+      "integrity_failures": 0,
+      "ends_synchronized": true
+    }
+  ]
+}

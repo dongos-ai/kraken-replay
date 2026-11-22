@@ -1,0 +1,23 @@
+market.ndjson.gz sha256=6b5859629a3e43df2ff60bd4a566654dae77b3789f943c5299a9ec9eca00a08f counts={'ignored': 144, 'snapshot': 1, 'update': 4852}
+         3047647 function calls (3047643 primitive calls) in 0.824 seconds
+
+   Ordered by: cumulative time
+   List reduced from 102 to 16 due to restriction <16>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.011    0.011    0.829    0.829 bench.py:19(replay)
+     4997    0.025    0.000    0.786    0.000 core.py:89(feed)
+    19097    0.228    0.000    0.453    0.000 core.py:62(_diff)
+     4853    0.087    0.000    0.181    0.000 core.py:39(book_checksum)
+  1986764    0.136    0.000    0.136    0.000 {method 'get' of 'dict' objects}
+    19412    0.128    0.000    0.128    0.000 {built-in method builtins.sorted}
+     9706    0.036    0.000    0.088    0.000 core.py:48(_side)
+     9994    0.009    0.000    0.051    0.000 __init__.py:299(loads)
+   194120    0.037    0.000    0.037    0.000 {built-in method builtins.format}
+     9994    0.009    0.000    0.036    0.000 decoder.py:333(decode)
+     4998    0.005    0.000    0.032    0.000 core.py:141(read_records)
+   194124    0.021    0.000    0.021    0.000 {method 'replace' of 'str' objects}
+   194120    0.018    0.000    0.018    0.000 {method 'lstrip' of 'str' objects}
+     9994    0.018    0.000    0.018    0.000 decoder.py:344(raw_decode)
+   194120    0.015    0.000    0.015    0.000 {method 'append' of 'list' objects}
+    19988    0.005    0.000    0.005    0.000 {method 'match' of 're.Pattern' objects}

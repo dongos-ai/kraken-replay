@@ -1,0 +1,658 @@
+{
+  "provenance": "market",
+  "clock": "exchange",
+  "time_definition": "UTC exchange event time, nanoseconds. Origins use the wire-order prefix. Collector receipt times are unavailable.",
+  "horizon_ns": 1000000000,
+  "examples": 26103,
+  "positives": 114,
+  "days": [
+    "2026-08-30",
+    "2026-10-04",
+    "2026-10-15",
+    "2026-11-01"
+  ],
+  "holdout_days_requested": 3,
+  "train_days": [
+    "2026-08-30"
+  ],
+  "test_days": [
+    "2026-10-04",
+    "2026-10-15",
+    "2026-11-01"
+  ],
+  "train_examples": 4813,
+  "test_examples": 21290,
+  "train_positives": 1,
+  "test_positives": 113,
+  "constant_zero_brier": 0.005307656176608736,
+  "weighting": "One observation per eligible verified book message. One-second windows can overlap.",
+  "prequential_frequency_all_days": {
+    "n": 25838,
+    "brier": 0.0044003663950986,
+    "mean_probability": 0.0029513435344435505,
+    "near_70": {
+      "low": 0.65,
+      "high": 0.75,
+      "n": 0,
+      "positives": 0,
+      "mean_probability": null,
+      "observed_frequency": null,
+      "support": "empty"
+    },
+    "reliability": [
+      {
+        "low": 0.0,
+        "high": 0.05,
+        "n": 25838,
+        "positives": 114,
+        "mean_probability": 0.0029513435344435505,
+        "observed_frequency": 0.004412106200170292
+      },
+      {
+        "low": 0.05,
+        "high": 0.15,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null
+      },
+      {
+        "low": 0.15,
+        "high": 0.25,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null
+      },
+      {
+        "low": 0.25,
+        "high": 0.35,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null
+      },
+      {
+        "low": 0.35,
+        "high": 0.45,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null
+      },
+      {
+        "low": 0.45,
+        "high": 0.55,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null
+      },
+      {
+        "low": 0.55,
+        "high": 0.65,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null
+      },
+      {
+        "low": 0.65,
+        "high": 0.75,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null
+      },
+      {
+        "low": 0.75,
+        "high": 0.85,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null
+      },
+      {
+        "low": 0.85,
+        "high": 0.95,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null
+      },
+      {
+        "low": 0.95,
+        "high": 1.0,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null
+      }
+    ]
+  },
+  "held_out": {
+    "frequency": {
+      "n": 21290,
+      "brier": 0.005305493795196387,
+      "mean_probability": 0.00020777062123408587,
+      "near_70": {
+        "low": 0.65,
+        "high": 0.75,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null,
+        "support": "empty"
+      },
+      "reliability": [
+        {
+          "low": 0.0,
+          "high": 0.05,
+          "n": 21290,
+          "positives": 113,
+          "mean_probability": 0.00020777062123408587,
+          "observed_frequency": 0.005307656176608736
+        },
+        {
+          "low": 0.05,
+          "high": 0.15,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.15,
+          "high": 0.25,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.25,
+          "high": 0.35,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.35,
+          "high": 0.45,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.45,
+          "high": 0.55,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.55,
+          "high": 0.65,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.65,
+          "high": 0.75,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.75,
+          "high": 0.85,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.85,
+          "high": 0.95,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.95,
+          "high": 1.0,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        }
+      ]
+    },
+    "logistic": {
+      "n": 21290,
+      "brier": 0.0053023641997589676,
+      "mean_probability": 0.0003779826301777694,
+      "near_70": {
+        "low": 0.65,
+        "high": 0.75,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null,
+        "support": "empty"
+      },
+      "reliability": [
+        {
+          "low": 0.0,
+          "high": 0.05,
+          "n": 21290,
+          "positives": 113,
+          "mean_probability": 0.0003779826301777694,
+          "observed_frequency": 0.005307656176608736
+        },
+        {
+          "low": 0.05,
+          "high": 0.15,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.15,
+          "high": 0.25,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.25,
+          "high": 0.35,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.35,
+          "high": 0.45,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.45,
+          "high": 0.55,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.55,
+          "high": 0.65,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.65,
+          "high": 0.75,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.75,
+          "high": 0.85,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.85,
+          "high": 0.95,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.95,
+          "high": 1.0,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        }
+      ]
+    },
+    "boosted_tree": {
+      "n": 21290,
+      "brier": 0.005301402763523957,
+      "mean_probability": 0.0006009745380004313,
+      "near_70": {
+        "low": 0.65,
+        "high": 0.75,
+        "n": 0,
+        "positives": 0,
+        "mean_probability": null,
+        "observed_frequency": null,
+        "support": "empty"
+      },
+      "reliability": [
+        {
+          "low": 0.0,
+          "high": 0.05,
+          "n": 21290,
+          "positives": 113,
+          "mean_probability": 0.0006009745380004313,
+          "observed_frequency": 0.005307656176608736
+        },
+        {
+          "low": 0.05,
+          "high": 0.15,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.15,
+          "high": 0.25,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.25,
+          "high": 0.35,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.35,
+          "high": 0.45,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.45,
+          "high": 0.55,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.55,
+          "high": 0.65,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.65,
+          "high": 0.75,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.75,
+          "high": 0.85,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.85,
+          "high": 0.95,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        },
+        {
+          "low": 0.95,
+          "high": 1.0,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null
+        }
+      ]
+    }
+  },
+  "held_out_by_day": {
+    "2026-10-04": {
+      "examples": 67,
+      "positives": 0,
+      "constant_zero_brier": 0.0,
+      "models": {
+        "frequency": {
+          "brier": 4.316863104802772e-08,
+          "mean_probability": 0.00020777062123415738,
+          "near_70": {
+            "low": 0.65,
+            "high": 0.75,
+            "n": 0,
+            "positives": 0,
+            "mean_probability": null,
+            "observed_frequency": null,
+            "support": "empty"
+          }
+        },
+        "logistic": {
+          "brier": 1.5350813916738501e-07,
+          "mean_probability": 0.0003759964600095738,
+          "near_70": {
+            "low": 0.65,
+            "high": 0.75,
+            "n": 0,
+            "positives": 0,
+            "mean_probability": null,
+            "observed_frequency": null,
+            "support": "empty"
+          }
+        },
+        "boosted_tree": {
+          "brier": 4.6093280905489563e-07,
+          "mean_probability": 0.0005207969083613803,
+          "near_70": {
+            "low": 0.65,
+            "high": 0.75,
+            "n": 0,
+            "positives": 0,
+            "mean_probability": null,
+            "observed_frequency": null,
+            "support": "empty"
+          }
+        }
+      }
+    },
+    "2026-10-15": {
+      "examples": 21199,
+      "positives": 113,
+      "constant_zero_brier": 0.005330440115099769,
+      "models": {
+        "frequency": {
+          "brier": 0.0053282682660213115,
+          "mean_probability": 0.00020777062123408623,
+          "near_70": {
+            "low": 0.65,
+            "high": 0.75,
+            "n": 0,
+            "positives": 0,
+            "mean_probability": null,
+            "observed_frequency": null,
+            "support": "empty"
+          }
+        },
+        "logistic": {
+          "brier": 0.005325124515999905,
+          "mean_probability": 0.0003777276538138407,
+          "near_70": {
+            "low": 0.65,
+            "high": 0.75,
+            "n": 0,
+            "positives": 0,
+            "mean_probability": null,
+            "observed_frequency": null,
+            "support": "empty"
+          }
+        },
+        "boosted_tree": {
+          "brier": 0.0053241573164152945,
+          "mean_probability": 0.0006007999762894867,
+          "near_70": {
+            "low": 0.65,
+            "high": 0.75,
+            "n": 0,
+            "positives": 0,
+            "mean_probability": null,
+            "observed_frequency": null,
+            "support": "empty"
+          }
+        }
+      }
+    },
+    "2026-11-01": {
+      "examples": 24,
+      "positives": 0,
+      "constant_zero_brier": 0.0,
+      "models": {
+        "frequency": {
+          "brier": 4.316863104802772e-08,
+          "mean_probability": 0.00020777062123415743,
+          "near_70": {
+            "low": 0.65,
+            "high": 0.75,
+            "n": 0,
+            "positives": 0,
+            "mean_probability": null,
+            "observed_frequency": null,
+            "support": "empty"
+          }
+        },
+        "logistic": {
+          "brier": 3.71380878622888e-07,
+          "mean_probability": 0.0006087458526860927,
+          "near_70": {
+            "low": 0.65,
+            "high": 0.75,
+            "n": 0,
+            "positives": 0,
+            "mean_probability": null,
+            "observed_frequency": null,
+            "support": "empty"
+          }
+        },
+        "boosted_tree": {
+          "brier": 9.58426625730647e-07,
+          "mean_probability": 0.0009789926586704562,
+          "near_70": {
+            "low": 0.65,
+            "high": 0.75,
+            "n": 0,
+            "positives": 0,
+            "mean_probability": null,
+            "observed_frequency": null,
+            "support": "empty"
+          }
+        }
+      }
+    }
+  },
+  "non_overlapping_holdout": {
+    "selection": "Earliest covered holdout origin, then the earliest origin at or after the last selected deadline, preserving input order at ties. Same fitted model.",
+    "examples": 282,
+    "positives": 1,
+    "constant_zero_brier": 0.0035460992907801418,
+    "models": {
+      "frequency": {
+        "brier": 0.003544668908905979,
+        "mean_probability": 0.00020777062123415738,
+        "near_70": {
+          "low": 0.65,
+          "high": 0.75,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "support": "empty"
+        }
+      },
+      "logistic": {
+        "brier": 0.0035453816549183056,
+        "mean_probability": 0.00033883577127853697,
+        "near_70": {
+          "low": 0.65,
+          "high": 0.75,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "support": "empty"
+        }
+      },
+      "boosted_tree": {
+        "brier": 0.003546287672216199,
+        "mean_probability": 0.0005047360962604691,
+        "near_70": {
+          "low": 0.65,
+          "high": 0.75,
+          "n": 0,
+          "positives": 0,
+          "mean_probability": null,
+          "observed_frequency": null,
+          "support": "empty"
+        }
+      }
+    }
+  },
+  "status": "preliminary: fewer than 30 observations of a class in training or holdout",
+  "inputs": [
+    {
+      "filename": "2026-08-30.ndjson.gz",
+      "sha256": "d79699f6cbe94688d2a1932433f1b12893244cad8cc117f777ff063535a42cb8"
+    },
+    {
+      "filename": "2026-10-04.ndjson.gz",
+      "sha256": "af27a23b61a9b3a309c5b0c601c34a6aad704b8135af218f5fe1ae6a7c4d364e"
+    },
+    {
+      "filename": "2026-10-15.ndjson.gz",
+      "sha256": "7f982dee7657472463d7898a8424aa5c4127fe6665129fead636214c21ce9399"
+    },
+    {
+      "filename": "2026-11-01.ndjson.gz",
+      "sha256": "100c8883013f8179dbf7c639603f5c86a1aaf225c5cd1add02dd7b487df89a2c"
+    }
+  ],
+  "model_artifact": {
+    "filename": "market-model.json",
+    "sha256": "6404b251a4eee5a232104b4e1864881998dd6cee883d7eec29b8bf807f09d818"
+  },
+  "model_written": true
+}

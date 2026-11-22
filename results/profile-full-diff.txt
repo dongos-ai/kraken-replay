@@ -1,0 +1,25 @@
+market.ndjson.gz engine=full-diff sha256=6b5859629a3e43df2ff60bd4a566654dae77b3789f943c5299a9ec9eca00a08f trace=672ff42cc2f2518c8d0abc141b7637b579d6e7d07b02a124722de223dd3a1a81 counts={'ignored': 144, 'snapshot': 1, 'update': 4852}
+         2102824 function calls in 0.519 seconds
+
+   Ordered by: cumulative time
+   List reduced from 100 to 16 due to restriction <16>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.008    0.008    0.524    0.524 bench.py:86(replay)
+     4997    0.020    0.000    0.488    0.000 core.py:121(feed)
+     9706    0.045    0.000    0.259    0.000 bench.py:24(_apply_side)
+     4853    0.081    0.000    0.170    0.000 core.py:44(book_checksum)
+    14279    0.082    0.000    0.155    0.000 bench.py:52(<genexpr>)
+  1034366    0.069    0.000    0.069    0.000 {method 'get' of 'dict' objects}
+     9994    0.008    0.000    0.046    0.000 __init__.py:299(loads)
+     9776    0.042    0.000    0.042    0.000 {built-in method builtins.sorted}
+   194120    0.035    0.000    0.035    0.000 {built-in method builtins.format}
+     9994    0.009    0.000    0.032    0.000 decoder.py:333(decode)
+     4998    0.004    0.000    0.028    0.000 core.py:180(read_records)
+   194124    0.020    0.000    0.020    0.000 {method 'replace' of 'str' objects}
+   194120    0.017    0.000    0.017    0.000 {method 'lstrip' of 'str' objects}
+     9994    0.016    0.000    0.016    0.000 decoder.py:344(raw_decode)
+   194120    0.014    0.000    0.014    0.000 {method 'append' of 'list' objects}
+     9776    0.011    0.000    0.011    0.000 {method 'update' of 'dict' objects}
+
+

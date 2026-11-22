@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>BTC/USD · Kraken Replay</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/viewer.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner">
+    <div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Kraken Replay</div>
+    <span class="offline"><i></i> Offline session</span>
+  </div></header>
+  <main>
+    <div class="hero">
+      <div class="instrument"><div class="coin" aria-hidden="true">₿</div><div>
+        <h1>BTC<span class="slash">/</span>USD</h1>
+        <p>Kraken spot <b>·</b> Level 2 market data</p>
+      </div></div>
+      <div class="provenance"><div id="source">Loading recording…</div><small id="file"></small></div>
+    </div>
+    <div class="error" id="error" role="alert" hidden></div>
+    <section class="panel transport" aria-label="Replay controls">
+      <div class="transport-title"><div class="heading-line"><h2>Replay timeline</h2><span id="play-state" class="status">Paused</span></div>
+        <div class="readout"><time id="clock">—</time> <span>UTC</span></div>
+      </div>
+      <div class="scrubber">
+        <canvas id="activity" aria-hidden="true"></canvas>
+        <input type="range" id="timeline" min="0" max="100" value="0" step="1" aria-label="Seek through recording by time" aria-describedby="timeline-help">
+        <span id="timeline-help" class="sr-only">Left and right arrows step through frames. Home and End seek to the start and end.</span>
+      </div>
+      <div class="transport-bottom">
+        <div class="buttons">
+          <button id="play" class="primary" type="button" title="Play or pause (Space)"><span class="play-icon" aria-hidden="true"></span><span id="play-label">Play</span></button>
+          <button id="prev" class="step" type="button" title="Previous frame (Left arrow)" aria-label="Previous frame">❮</button>
+          <button id="next" class="step" type="button" title="Next frame (Right arrow)" aria-label="Next frame">❯</button>
+          <label class="speed"><span class="sr-only">Playback speed</span><select id="speed"><option value="0.25">0.25×</option><option value="1" selected>1×</option><option value="4">4×</option></select></label>
+        </div>
+        <div class="seek-fields">
+          <form id="jump-index"><label>Frame <input id="frame-num" type="number" inputmode="numeric" enterkeyhint="go" min="1" value="1" required title="Frame number"></label><span class="of"> / <span id="count">—</span></span><button class="seek-go" type="submit" aria-label="Go to frame">Go</button></form>
+          <form id="jump-time"><label>Elapsed <input id="elapsed" type="text" inputmode="decimal" enterkeyhint="go" pattern="[0-9]+(\.[0-9]{1,9})?" value="0.000" required title="Seconds since start, up to nine decimal places."></label><span class="unit">s</span><button class="seek-go" type="submit" aria-label="Go to elapsed time">Go</button></form>
+        </div>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="panel book">
+        <div class="panel-head"><div class="heading-line"><h2>Order book</h2><span class="pill" id="depth-tag">L2</span></div>
+          <label class="depth-select"><span>Depth</span><select id="depth"><option value="5">5 levels</option><option value="10" selected>10 levels</option><option value="25">25 levels</option><option value="10000">Full book</option></select></label>
+        </div>
+        <div class="quote-strip">
+          <div><h3>Best bid</h3><strong class="bid" id="best-bid">—</strong></div>
+          <div><h3>Best ask</h3><strong class="ask" id="best-ask">—</strong></div>
+          <div><h3>Spread</h3><strong id="spread">—</strong></div>
+        </div>
+        <div id="book-warning" class="book-warning" hidden></div>
+        <div class="ladder-viewport"><div class="ladders">
+          <div class="ladder bid-side"><div class="side-heading"><i></i>Bids</div><table aria-label="Bid price levels"><thead><tr><th>Price <small>USD</small></th><th>Size <small>BTC</small></th></tr></thead><tbody id="bids"></tbody></table></div>
+          <div class="ladder ask-side"><div class="side-heading"><i></i>Asks</div><table aria-label="Ask price levels"><thead><tr><th>Price <small>USD</small></th><th>Size <small>BTC</small></th></tr></thead><tbody id="asks"></tbody></table></div>
+        </div></div>
+        <div class="book-foot"><span><i id="checksum-led"></i><span id="crc-state">Checksum</span></span><code id="checksum">—</code></div>
+      </section>
+      <div class="right-stack">
+        <section class="panel forecast">
+          <div class="panel-head"><h2>Spread forecast</h2><span class="horizon">+1 second</span></div>
+          <div class="forecast-body">
+            <h3>Probability of a wider spread</h3><div class="prob" id="prob">—</div>
+            <div class="meter"><div id="meter-value"></div></div><div class="meter-scale"><span>0%</span><span>50%</span><span>100%</span></div>
+            <div class="model-row"><label for="model">Model</label><select id="model"><option value="online">Online frequency</option></select></div>
+            <div id="support" class="detail">Waiting for the first verified book.</div>
+            <button type="button" id="reveal" aria-controls="outcome" aria-expanded="false">Reveal outcome at +1s</button>
+            <p id="outcome" class="detail" aria-live="polite" hidden></p>
+          </div>
+        </section>
+        <section class="panel changes">
+          <div class="panel-head"><h2>Level changes</h2><span class="pill" id="change-count">0</span></div>
+          <div class="changes-scroll"><table aria-label="Price-level changes in this frame"><thead><tr><th>Side</th><th>Price <small>USD</small></th><th>Before <small>BTC</small></th><th>After <small>BTC</small></th></tr></thead><tbody id="changes"></tbody></table><p class="detail empty" id="empty-diff"></p></div>
+          <div class="changes-foot"><span id="event-kind">—</span><span id="segment">—</span></div>
+        </section>
+      </div>
+    </div>
+    <footer><span id="date">—</span><span><kbd>←</kbd> <kbd>→</kbd> step <b>·</b> <kbd>Space</kbd> play / pause</span></footer>
+    <span class="sr-only" role="status" id="replay-announcement"></span>
+  </main>
+</body>
+</html>

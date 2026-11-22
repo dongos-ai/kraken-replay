@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kraken-book-replay"
+version = "0.1.0"
+description = "Deterministic BTC/USD Level 2 replay and one-second spread research"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+live = ["websockets>=12,<17"]
+ml = ["numpy>=1.24,<3"]
+
+[tool.setuptools.packages.find]
+include = ["kraken_replay*"]
+
+[tool.setuptools.package-data]
+kraken_replay = ["static/*"]

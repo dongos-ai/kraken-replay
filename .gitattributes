@@ -1,0 +1,3 @@
+# Keep benchmark source hashes independent of Git's checkout line-ending settings.
+*.py text eol=lf
+*.gz binary

@@ -1,0 +1,30 @@
+{
+  "source": "2026-08-30.ndjson.gz",
+  "dropped": {
+    "record": 5,
+    "ts_ns": 1788056663411272000,
+    "checksum": 590364966,
+    "changes": [
+      {
+        "side": "ask",
+        "price": "78060.0",
+        "before": "6.49112032",
+        "after": "6.45914992"
+      }
+    ]
+  },
+  "detected": {
+    "record": 6,
+    "ts_ns": 1788056663413700000,
+    "reason": "exchange CRC32 2539274884, local CRC32 698118805"
+  },
+  "withheld_updates": 4847,
+  "recovery": {
+    "source": "2026-10-04.ndjson.gz",
+    "snapshot_checksum": 4159100950,
+    "verified_frames": 296,
+    "recovered_sha256": "409510677c14d8258d856a4ed90ac0a43e6848eb9b00292852a8d12313e924c2",
+    "fresh_sha256": "409510677c14d8258d856a4ed90ac0a43e6848eb9b00292852a8d12313e924c2"
+  },
+  "ok": true
+}

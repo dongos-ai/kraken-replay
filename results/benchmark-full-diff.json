@@ -1,0 +1,97 @@
+{
+  "engine": "full-diff",
+  "recording": "market.ndjson.gz",
+  "recording_sha256": "6b5859629a3e43df2ff60bd4a566654dae77b3789f943c5299a9ec9eca00a08f",
+  "state_trace_sha256": "672ff42cc2f2518c8d0abc141b7637b579d6e7d07b02a124722de223dd3a1a81",
+  "source_sha256": {
+    "core.py": "fa7812cc86c1a0872a576c4186d4d679b7ef7d846d1a63c24dd86f3cb1b0413c",
+    "bench.py": "48e798a0af8df94d967b0b8659561eeb5985c182574af1d6c5f00974aacc795d"
+  },
+  "correctness_scope": "Untimed complete state and diff hashes before and after timing; all measured pass counts agree. Recorded interruptions must recover at a verified snapshot. Integrity failures reject the run.",
+  "recording_bytes": 108701,
+  "environment": {
+    "python": "CPython 3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+    "gc_enabled": true,
+    "timer_resolution_ns": 100
+  },
+  "warmup_passes": 1,
+  "measured_passes_per_metric": 5,
+  "record_counts_per_pass": {
+    "ignored": 144,
+    "snapshot": 1,
+    "update": 4852
+  },
+  "throughput_scope": "Warm-cache verified updates per wall second for whole-file replay. Includes reads, decompression, envelope and raw decoding, book updates, CRC, diffs, ignored records, snapshots and gaps.",
+  "throughput_runs": [
+    {
+      "elapsed_s": 0.1773416,
+      "verified_updates_per_s": 27359.62684446289
+    },
+    {
+      "elapsed_s": 0.1783533,
+      "verified_updates_per_s": 27204.430756257385
+    },
+    {
+      "elapsed_s": 0.1795521,
+      "verified_updates_per_s": 27022.797282794243
+    },
+    {
+      "elapsed_s": 0.1809455,
+      "verified_updates_per_s": 26814.703874923664
+    },
+    {
+      "elapsed_s": 0.1781689,
+      "verified_updates_per_s": 27232.586607426998
+    }
+  ],
+  "median_verified_updates_per_s": 27204.430756257385,
+  "latency_scope": "Separate passes measuring Engine.feed wall time for verified updates only. Includes raw parsing, mutation, CRC and frame creation. Excludes envelope parsing, disk, network, ML and UI.",
+  "latency_runs": [
+    {
+      "samples": 4852,
+      "p50": 35.0,
+      "p95": 58.5,
+      "p99": 76.7,
+      "max": 198.0
+    },
+    {
+      "samples": 4852,
+      "p50": 34.9,
+      "p95": 60.7,
+      "p99": 74.9,
+      "max": 433.5
+    },
+    {
+      "samples": 4852,
+      "p50": 34.8,
+      "p95": 40.2,
+      "p99": 60.8,
+      "max": 129.4
+    },
+    {
+      "samples": 4852,
+      "p50": 35.5,
+      "p95": 59.7,
+      "p99": 96.9,
+      "max": 569.9
+    },
+    {
+      "samples": 4852,
+      "p50": 34.9,
+      "p95": 57.8,
+      "p99": 95.0,
+      "max": 270.7
+    }
+  ],
+  "latency_us": {
+    "p50": 35.0,
+    "p95": 57.1,
+    "p99": 80.3,
+    "max": 569.9
+  },
+  "update_latency_samples": 24260,
+  "p99_update_latency_us_nearest_rank": 80.3
+}
