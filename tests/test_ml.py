@@ -23,6 +23,16 @@ def book(ts, spread=1, segment=1, qty=1):
     return Frame(ts, segment, "update", bids, asks)
 
 
+class ArchiveTests(unittest.TestCase):
+    def test_bundled_models_match_their_recorded_digests(self):
+        results = Path(__file__).resolve().parents[1] / "results"
+        for name in ("market-research.json", "scenario.json"):
+            with self.subTest(report=name):
+                report = json.loads((results / name).read_text(encoding="utf-8"))
+                expected = report["model_artifact"]
+                self.assertEqual(input_manifest(results / expected["filename"]), expected)
+
+
 class LabelTests(unittest.TestCase):
     def test_streaming_labels_match_a_batch_asof_on_real_sessions(self):
         research = Path(__file__).resolve().parents[1] / "data" / "research"

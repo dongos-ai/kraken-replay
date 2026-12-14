@@ -1,10 +1,24 @@
 # Kraken BTC/USD Replay
 
-Replay Kraken's BTC/USD order book, pause on an update, and compare a one-second spread forecast with what actually happened. The Python engine validates exchange checksums, and the offline pages include the recorded prices, quantities and model outputs.
+Step through a recorded BTC/USD order book one message at a time. The Python engine reconstructs each price level, checks Kraken’s checksum and pauses publication if the book falls out of sync.
+
+[Download the offline demos](https://github.com/dongos-ai/kraken-replay/archive/refs/heads/main.zip) · [Replay engine](kraken_replay/core.py) · [Recovery test](results/fault-drill.json) · [Engineering portfolio](https://github.com/dongos-ai/engineering-portfolio)
+
+## Try a forecast
+
+Extract the ZIP and open **Forecast.html** in a desktop browser. Enter **2497** in the frame field, press **Go**, then **Reveal outcome at +1s**. The bid and ask start ten cents apart. One second later the gap is a dollar. You can switch models on the same frame without changing the observed outcome.
+
+![Offline viewer at frame 2,497 with the verified bid and ask, a logistic forecast and the wider spread revealed one second later](docs/forecast.png)
+
+## What the tests show
+
+- **Replay accuracy.** Two passes produced the same trace across [4,853 verified frames](results/determinism.json). Dropping one update triggered a mismatch. After a fresh snapshot, all 296 recovered frames matched a clean replay.
+- **Performance.** On one Windows desktop, incremental updates reached [32,665 and 33,650 verified updates per second](#profiling-and-benchmarking) in two runs. Neither measurement includes network latency.
+- **Forecast limits.** The [three held-out dates](#preliminary-real-market-results) contained 113 widening events in 21,290 overlapping examples. Using non-overlapping windows left just one event in 282 windows. The model ranking changed with the sampling rule.
 
 ## Open the demo
 
-Extract the project and open **[Replay.html](Replay.html)** in a current desktop browser. It works offline without Python, a server or an account.
+All three HTML files run locally without Python, a server or an account. GitHub displays the files as source code. Use the extracted copies to interact with them.
 
 | Open | What you can inspect |
 | --- | --- |
@@ -46,12 +60,15 @@ The bundled data came from public archives. The build environment could not reso
 ```sh
 python -m pip install ".[ml]"
 python -m unittest discover -s tests -v
-python -m kraken_replay.ml data/research/2026-08-30.ndjson.gz data/research/2026-10-04.ndjson.gz data/research/2026-10-15.ndjson.gz data/research/2026-11-01.ndjson.gz --holdout-days 3 --report results/market-research.json --model results/market-model.json
-python -m kraken_replay.ml data/receipt-2026-08-01.ndjson.gz data/market.ndjson.gz data/receipt-2026-10-15.ndjson.gz --holdout-days 2 --report results/market-receipt.json
-python -m kraken_replay.ml data/scenario.ndjson.gz --report results/scenario.json --model results/scenario-model.json
-python -m kraken_replay.export data/market.ndjson.gz Replay.html
-python -m kraken_replay.export data/research/2026-10-15.ndjson.gz Forecast.html --model results/market-model.json
-python -m kraken_replay.export data/scenario.ndjson.gz Synthetic.html --model results/scenario-model.json
+
+# Optional. Save new fits and exports separately from the reference files.
+python -c "from pathlib import Path; Path('captures').mkdir(exist_ok=True)"
+python -m kraken_replay.ml data/research/2026-08-30.ndjson.gz data/research/2026-10-04.ndjson.gz data/research/2026-10-15.ndjson.gz data/research/2026-11-01.ndjson.gz --holdout-days 3 --report captures/market-research.json --model captures/market-model.json
+python -m kraken_replay.ml data/receipt-2026-08-01.ndjson.gz data/market.ndjson.gz data/receipt-2026-10-15.ndjson.gz --holdout-days 2 --report captures/market-receipt.json
+python -m kraken_replay.ml data/scenario.ndjson.gz --report captures/scenario.json --model captures/scenario-model.json
+python -m kraken_replay.export data/market.ndjson.gz captures/Replay.html
+python -m kraken_replay.export data/research/2026-10-15.ndjson.gz captures/Forecast.html --model captures/market-model.json
+python -m kraken_replay.export data/scenario.ndjson.gz captures/Synthetic.html --model captures/scenario-model.json
 ```
 
 NumPy is used to fit the logistic and boosted models. Model files are plain JSON. The demo accepts a model only for compatible time and data sources, and offers fitted predictions only on UTC dates strictly later than its last training date. For new research, pass distinct recorded files collected on different days to the same ML command. Each file is its own coverage boundary. The fit materializes feature rows in memory. The browser export is intended for short excerpts.
@@ -86,7 +103,7 @@ The fitted baseline is the mean training label. Logistic regression uses trainin
 
 ### Preliminary real-market results
 
-The models trained on **August 30 only**. The frozen JSON artifact has SHA-256 `6404b251a4eee5a232104b4e1864881998dd6cee883d7eec29b8bf807f09d818`. The first evaluation covered October 4 and November 1. October 15 was subsequently added as a full held-out capture before inspecting its labels. Repeating the fit produced the same model bytes. Each UTC date is represented by a short excerpt. All predictions here use Kraken's exchange-event clock.
+The models trained on **August 30 only**. The [archived model](results/market-model.json) has SHA-256 `6404b251a4eee5a232104b4e1864881998dd6cee883d7eec29b8bf807f09d818`. The first evaluation covered October 4 and November 1. October 15 was subsequently added as a full held-out capture before inspecting its labels. Repeating the fit in the original environment produced the same model bytes. The files retain their original line endings so the recorded hashes can be checked. A refit on a different platform can vary in floating-point rounding. Each UTC date is represented by a short excerpt. All predictions here use Kraken's exchange-event clock.
 
 | UTC date | Role | Eligible predictions | Wider at exactly +1s |
 | --- | --- | ---: | ---: |
