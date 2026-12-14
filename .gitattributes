@@ -1,3 +1,6 @@
 # Keep benchmark source hashes independent of Git's checkout line-ending settings.
 *.py text eol=lf
 *.gz binary
+
+# Keep the archived model bytes identical to the SHA-256 digests in their reports.
+results/*-model.json -text whitespace=cr-at-eol
