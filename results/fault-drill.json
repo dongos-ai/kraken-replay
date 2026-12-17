@@ -19,6 +19,11 @@
     "reason": "exchange CRC32 2539274884, local CRC32 698118805"
   },
   "withheld_updates": 4847,
+  "undetected_divergence": {
+    "published_frames": 0,
+    "first": null,
+    "first_match_after": null
+  },
   "recovery": {
     "source": "2026-10-04.ndjson.gz",
     "snapshot_checksum": 4159100950,
