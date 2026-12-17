@@ -2,11 +2,28 @@
 
 Step through a recorded BTC/USD order book one message at a time. The Python engine reconstructs each price level, checks Kraken’s checksum and pauses publication if the book falls out of sync.
 
-[Download the offline demos](https://github.com/dongos-ai/kraken-replay/archive/refs/heads/main.zip) · [Replay engine](kraken_replay/core.py) · [Recovery test](results/fault-drill.json) · [Engineering portfolio](https://github.com/dongos-ai/engineering-portfolio)
+[Download the offline demos](https://github.com/dongos-ai/kraken-replay/archive/refs/heads/main.zip) · [Replay engine](kraken_replay/core.py) · [Drop an update](#what-can-a-checksum-miss) · [Engineering portfolio](https://github.com/dongos-ai/engineering-portfolio)
+
+## What can a checksum miss?
+
+Run this in the extracted project directory with **Python 3.10+**. It uses only the standard library and the included recordings.
+
+```sh
+python scripts/check_replay.py
+```
+
+The [check](scripts/check_replay.py) replays 4,853 frames twice, then removes one update at a time from an August recording. A second, intact replay lets us see errors that a live reader could miss.
+
+| Update removed | What the engine publishes |
+|---|---|
+| [Record 5, best ask](results/fault-drill.json) | The checksum fails at record 6. The engine withholds 4,847 more updates. A fresh snapshot from a later session restores agreement for all 296 frames. |
+| [Record 2, deeper bid](results/deep-update.json) | The checksum passes at record 3. Bid 26 shows $78,027.20 instead of $78,026.80. The books match again at record 4. |
+
+Kraken’s checksum covers the best ten levels per side. [Locally numbered recordings](#reconstruction-and-recovery) can also reveal a missing row below that cutoff.
 
 ## Try a forecast
 
-Extract the ZIP and open **Forecast.html** in a desktop browser. Enter **2497** in the frame field, press **Go**, then **Reveal outcome at +1s**. The bid and ask start ten cents apart. One second later the gap is a dollar. You can switch models on the same frame without changing the observed outcome.
+Extract the [demo ZIP](https://github.com/dongos-ai/kraken-replay/archive/refs/heads/main.zip) and open **Forecast.html** in a desktop browser. Enter **2497** in the frame field, press **Go**, then **Reveal outcome at +1s**. The bid and ask start ten cents apart. One second later the gap is a dollar. You can switch models on the same frame without changing the observed outcome.
 
 ![Offline viewer at frame 2,497 with the verified bid and ask, a logistic forecast and the wider spread revealed one second later](docs/forecast.png)
 
@@ -87,7 +104,7 @@ The engine publishes an immutable book only after verification. A checksum failu
 python -m kraken_replay.drill data/research/2026-08-30.ndjson.gz data/research/2026-10-04.ndjson.gz --drop-record 5
 ```
 
-Changing `--drop-record` to `2` demonstrates a blind spot in this archived capture. The omitted change never causes a top-ten checksum mismatch, and the drill exits nonzero. A separate regression covers the same kind of omission in a numbered recording.
+Changing `--drop-record` to `2` demonstrates a blind spot in this archived capture. The omitted change never causes a top-ten checksum mismatch, so the individual drill exits nonzero. The `undetected_divergence` field counts subsequent published books that differ in price or quantity and records the first differing level. The dropped message itself is excluded. A separate regression covers the same kind of omission in a numbered recording.
 
 **Determinism.** Two independent passes verified one snapshot and 4,852 updates with zero mismatches. SHA-256 covers every published book, exact quantities, decoded change list, capture timestamp, segment and integrity event. Both passes produced `672ff42cc2f2518c8d0abc141b7637b579d6e7d07b02a124722de223dd3a1a81`. The input and state-trace digests serve different purposes. [Verification output](results/determinism.json)
 

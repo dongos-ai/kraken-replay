@@ -1,0 +1,44 @@
+{
+  "source": "2026-08-30.ndjson.gz",
+  "dropped": {
+    "record": 2,
+    "ts_ns": 1788056663181284000,
+    "checksum": 3560415443,
+    "changes": [
+      {
+        "side": "bid",
+        "price": "78027.2",
+        "before": "0.03365823",
+        "after": null
+      },
+      {
+        "side": "bid",
+        "price": "77971.8",
+        "before": null,
+        "after": "0.57296429"
+      }
+    ]
+  },
+  "detected": null,
+  "withheld_updates": 0,
+  "undetected_divergence": {
+    "published_frames": 1,
+    "first": {
+      "record": 3,
+      "checksum": 3560415443,
+      "side": "bid",
+      "rank": 26,
+      "clean": {
+        "price": "78026.8",
+        "quantity": "0.74955800"
+      },
+      "damaged": {
+        "price": "78027.2",
+        "quantity": "0.03365823"
+      }
+    },
+    "first_match_after": 4
+  },
+  "recovery": null,
+  "ok": false
+}

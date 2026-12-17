@@ -2,10 +2,25 @@
 
 import argparse
 from dataclasses import asdict, replace
+from itertools import zip_longest
 import json
 from pathlib import Path
 
 from .core import Engine, fingerprint, iter_frames, read_records
+
+
+def _first_difference(clean, damaged):
+    """Compare published levels in price order, including a missing final level."""
+    for side, expected, actual in (("bid", clean.bids, damaged.bids), ("ask", clean.asks, damaged.asks)):
+        for rank, (left, right) in enumerate(zip_longest(expected, actual), 1):
+            if left != right:
+                def level(pair):
+                    if pair is None:
+                        return None
+                    return {"price": format(pair[0], "f"), "quantity": format(pair[1], "f")}
+
+                return {"side": side, "rank": rank, "clean": level(left), "damaged": level(right)}
+    return None
 
 
 def run_drill(source: Path, recovery_source: Path, drop_record: int) -> dict:
@@ -16,6 +31,7 @@ def run_drill(source: Path, recovery_source: Path, drop_record: int) -> dict:
     damaged = Engine()
     dropped = detection = None
     withheld = 0
+    divergence = {"published_frames": 0, "first": None, "first_match_after": None}
     for number, record in enumerate(read_records(source), 1):
         good = clean.feed(record)
         if good and (good.kind not in ("update", "snapshot") or good.segment != 1):
@@ -32,6 +48,15 @@ def run_drill(source: Path, recovery_source: Path, drop_record: int) -> dict:
                         change[key] = format(change[key], "f")
             continue
         got = damaged.feed(record)
+        # Only the drill has the clean counterfactual. The live feed sees the CRC alone.
+        if dropped and got and got.kind == "update":
+            if good.bids != got.bids or good.asks != got.asks:
+                divergence["published_frames"] += 1
+                if divergence["first"] is None:
+                    divergence["first"] = {"record": number, "checksum": got.checksum,
+                                           **_first_difference(good, got)}
+            elif divergence["first"] and divergence["first_match_after"] is None:
+                divergence["first_match_after"] = number
         if got and got.kind == "mismatch":
             if detection is None:
                 detection = {"record": number, "ts_ns": got.ts_ns, "reason": got.reason}
@@ -42,7 +67,8 @@ def run_drill(source: Path, recovery_source: Path, drop_record: int) -> dict:
     if dropped is None:
         raise ValueError("the requested record exceeds the recording length")
     report = {"source": Path(source).name, "dropped": dropped, "detected": detection,
-              "withheld_updates": withheld, "recovery": None, "ok": False}
+              "withheld_updates": withheld, "undetected_divergence": divergence,
+              "recovery": None, "ok": False}
     # Some deeper deletions are invisible to Kraken's top-ten checksum over the entire excerpt.
     if detection is None:
         return report
