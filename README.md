@@ -1,8 +1,8 @@
 # Kraken BTC/USD Replay
 
-Step through a recorded BTC/USD order book one message at a time. The Python engine reconstructs each price level, checks Kraken’s checksum and pauses publication if the book falls out of sync.
+A Python engine rebuilds a BTC/USD order book from recorded WebSocket messages. In **11,778 of 26,493 simulated omissions**, the next update passed Kraken’s checksum with a price or quantity still wrong deeper in the book.
 
-[Download the offline demos](https://github.com/dongos-ai/kraken-replay/archive/refs/heads/main.zip) · [Replay engine](kraken_replay/core.py) · [Drop an update](#what-can-a-checksum-miss) · [Engineering portfolio](https://github.com/dongos-ai/engineering-portfolio)
+[Drop a message in the browser](https://dongos-ai.github.io/engineering-portfolio/#kraken) · [Download the offline demos](https://github.com/dongos-ai/kraken-replay/archive/refs/heads/main.zip) · [Replay engine](kraken_replay/core.py) · [Run the checks](#what-can-a-checksum-miss) · [Engineering portfolio](https://github.com/dongos-ai/engineering-portfolio)
 
 ## What can a checksum miss?
 
@@ -12,7 +12,7 @@ Run this in the extracted project directory with **Python 3.10+**. It uses only 
 python scripts/check_replay.py
 ```
 
-The [check](scripts/check_replay.py) replays 4,853 frames twice, then removes one update at a time from an August recording. A second, intact replay lets us see errors that a live reader could miss.
+The [check](scripts/check_replay.py) replays 4,853 frames twice, then tests two missing updates from the August recording. A second, intact replay lets us see errors that a live reader could miss.
 
 | Update removed | What the engine publishes |
 |---|---|
@@ -20,6 +20,22 @@ The [check](scripts/check_replay.py) replays 4,853 frames twice, then removes on
 | [Record 2, deeper bid](results/deep-update.json) | The checksum passes at record 3. Bid 26 shows $78,027.20 instead of $78,026.80. The books match again at record 4. |
 
 Kraken’s checksum covers the best ten levels per side. [Locally numbered recordings](#reconstruction-and-recovery) can also reveal a missing row below that cutoff.
+
+### Would another missing message behave the same way?
+
+Run `python scripts/check_omissions.py` to repeat the [experiment](kraken_replay/omissions.py). Each trial skips **one** update from a clean replay and scores the next book update. The last update of each recording has no successor and is excluded.
+
+| Recording | Levels per side | Trials | Rejected by checksum | Matched clean book | Accepted with stale depth |
+|---|---:|---:|---:|---:|---:|
+| Aug 30 | 100 | 4,851 | 1,577 | 364 | 2,910 |
+| Oct 4 | 10 | 294 | 253 | 41 | 0 |
+| Oct 15 | 25 | 21,290 | 10,861 | 1,561 | 8,868 |
+| Nov 1 | 10 | 58 | 52 | 6 | 0 |
+| **Total** | | **26,493** | **12,743** | **1,972** | **11,778** |
+
+The engine saves the immutable book before each update and feeds the following message into that copy. This takes at most two passes through each message and keeps a constant number of books in memory. A [regression test](tests/test_omissions.py) compares the shortcut with restarting the replay for each omission on short excerpts.
+
+In every accepted mismatch, the first ten levels on each side matched exactly. The [counts](results/omissions.json) describe injected faults in four 2026 recordings with different depths and market conditions. They cannot estimate live packet loss or how long an error would persist.
 
 ## Try a forecast
 

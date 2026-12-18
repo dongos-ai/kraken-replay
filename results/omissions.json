@@ -1,0 +1,34 @@
+[
+  {
+    "source": "2026-08-30.ndjson.gz",
+    "depth": 100,
+    "omissions": 4851,
+    "rejected": 1577,
+    "matched": 364,
+    "stale_depth": 2910
+  },
+  {
+    "source": "2026-10-04.ndjson.gz",
+    "depth": 10,
+    "omissions": 294,
+    "rejected": 253,
+    "matched": 41,
+    "stale_depth": 0
+  },
+  {
+    "source": "2026-10-15.ndjson.gz",
+    "depth": 25,
+    "omissions": 21290,
+    "rejected": 10861,
+    "matched": 1561,
+    "stale_depth": 8868
+  },
+  {
+    "source": "2026-11-01.ndjson.gz",
+    "depth": 10,
+    "omissions": 58,
+    "rejected": 52,
+    "matched": 6,
+    "stale_depth": 0
+  }
+]
